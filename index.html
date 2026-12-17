@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAZI - Jobs Vérifiés RDC 🇨🇩</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#eef2f5}
+header{background:white;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,0.08);position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.logo{font-weight:900;font-size:26px}.logo b{color:#0a66c2}.logo span{color:#ff7a00}
+.search{flex:1;background:#edf3f8;padding:10px 14px;border-radius:25px;border:none;outline:none;min-width:150px}
+.post-btn{background:linear-gradient(135deg,#0a66c2,#004182);color:white;border:none;padding:10px 14px;border-radius:25px;font-weight:bold;cursor:pointer}
+.propose-btn{background:#ff7a00;color:white;border:none;padding:10px 14px;border-radius:25px;font-weight:bold;cursor:pointer}
+.service-btn{background:#25D366;color:white;border:none;padding:10px 14px;border-radius:25px;font-weight:bold;cursor:pointer}
+.main{max-width:1000px;margin:18px auto;padding:0 12px;display:flex;gap:18px;align-items:flex-start}
+.profile-card{background:white;border-radius:16px;overflow:hidden;width:280px;box-shadow:0 2px 12px rgba(0,0,0,0.06);position:sticky;top:70px}
+.cover{height:70px;background:linear-gradient(135deg,#0a66c2,#00b4ff,#ff7a00)}
+.avatar{width:86px;height:86px;background:#0a66c2;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;margin:-42px auto 8px;border:4px solid white;overflow:hidden;position:relative}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar .edit-badge{position:absolute;bottom:0;right:0;background:#ff7a00;color:white;font-size:10px;padding:2px 6px;border-radius:10px}
+.profile-info{padding:0 16px 16px;text-align:center}
+.profile-info p{color:#666;font-size:13px;line-height:1.4}
+.skill-tag{display:inline-block;background:#e3f2fd;color:#0a66c2;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;margin:3px}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #eee;font-size:13px}
+.trust-box{background:#e8f5e9;border:1px solid #a5d6a7;border-radius:12px;padding:12px;margin-top:12px;text-align:left;font-size:12px;line-height:1.5}
+.service-box{background:#e3f2fd;border:1px solid #90caf9;border-radius:12px;padding:12px;margin-top:12px;text-align:left;font-size:12px;line-height:1.6}
+.profile-btn{width:100%;padding:10px;border:none;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:8px}
+.btn-create{background:#0a66c2;color:white}
+.btn-edit{background:white;color:#0a66c2;border:1px solid #0a66c2 !important}
+.btn-share{background:#25D366;color:white}
+.btn-candidats{background:#7b1fa2;color:white}
+.jobs{flex:1}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:800;cursor:pointer;background:white}
+.tabs button.active{background:#0a66c2;color:white}
+.filters{display:flex;gap:8px;margin-bottom:10px;overflow-x:auto}
+.filters button{padding:9px 16px;border-radius:25px;border:1px solid #ddd;background:white;cursor:pointer;font-weight:700;font-size:13px;white-space:nowrap}
+.filters button.active{background:#0a66c2;color:white}
+.city-bar{background:white;padding:10px;border-radius:12px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.city-bar button{padding:7px 12px;border-radius:20px;border:1px solid #ddd;background:#f7f7f7;cursor:pointer;font-size:12px;font-weight:700}
+.city-bar button.active{background:#ff7a00;color:white}
+.job-card{background:white;border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,0.06);border:2px solid transparent}
+.job-card.verified{border-color:#4caf50}
+.job-card.pending{border-color:#ff9800;border-style:dashed}
+.candidat-card{background:white;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,0.06);display:flex;gap:14px}
+.candidat-avatar{width:70px;height:70px;border-radius:50%;background:#0a66c2;color:white;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;flex-shrink:0;overflow:hidden}
+.candidat-avatar img{width:100%;height:100%;object-fit:cover}
+.job-img{height:150px;background-size:cover;background-position:center;position:relative}
+.job-img span{position:absolute;top:12px;left:12px;background:white;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.city-tag{position:absolute;bottom:12px;right:12px;background:#0a66c2;color:white;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.verified-badge{display:inline-block;background:#e8f5e9;color:#2e7d32;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;margin:6px 0}
+.pending-badge{display:inline-block;background:#fff3e0;color:#e65100;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;margin:6px 0}
+.scraped-badge{display:inline-block;background:#e3f2fd;color:#0a66c2;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;margin:6px 0}
+.job-body{padding:16px}
+.job-body h3{font-size:19px}
+.company{color:#666;font-size:13px;margin:4px 0}
+.salaire{font-weight:800;color:#01754f;font-size:16px}
+.desc{color:#555;font-size:13px;margin-top:6px;line-height:1.4}
+.source{font-size:12px;color:#888;margin-top:6px}
+.waiting-box{background:#fff8e1;border:1px solid #ffcc80;border-radius:10px;padding:10px;margin-top:10px;font-size:12px;line-height:1.5}
+.info-box{background:#e3f2fd;border:1px solid #90caf9;border-radius:10px;padding:10px;margin-top:10px;font-size:12px;line-height:1.5}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.actions button{flex:1;padding:11px;border-radius:25px;cursor:pointer;font-weight:700;border:none;min-width:140px}
+.btn-postuler-email{background:#0a66c2;color:white}
+.btn-voir-offre{background:white;color:#0a66c2;border:1px solid #0a66c2 !important}
+.btn-approve{background:#2e7d32;color:white}
+.btn-reject{background:#ffebee;color:#d32f2f}
+.btn-report{background:white;color:#888;border:1px solid #ddd !important;font-size:12px}
+.btn-contact{background:#0a66c2;color:white}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);align-items:center;justify-content:center;z-index:20;padding:15px}
+.modal-box{background:white;padding:24px;border-radius:16px;width:100%;max-width:450px;max-height:90vh;overflow-y:auto}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
+.modal-box button{width:100%;padding:12px;border:none;border-radius:25px;background:#0a66c2;color:white;font-weight:bold;cursor:pointer;margin-top:10px}
+.modal-box label{font-size:12px;font-weight:700;color:#333;text-align:left;display:block;margin-top:8px}
+.close{float:right;cursor:pointer;font-size:20px}
+.photo-preview{width:90px;height:90px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:10px auto;font-size:30px}
+.photo-preview img{width:100%;height:100%;object-fit:cover}
+@media(max-width:750px){.main{flex-direction:column}.profile-card{width:100%;position:static}.search{display:none}.propose-btn,.service-btn{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><b>KA</b><span>ZI</span> 🇨🇩</div>
+  <input class="search" id="recherche" oninput="afficher()" placeholder="🔍 Rechercher un job en RDC...">
+  <button class="service-btn" onclick="ouvrirService()">💬 Service Client</button>
+  <button class="propose-btn" onclick="ouvrirProposer()">👀 Proposer un job</button>
+  <button class="post-btn" onclick="ouvrirModal()">+ Poster</button>
+</header>
+<div class="main">
+  <div class="profile-card">
+    <div class="cover"></div>
+    <div class="avatar" id="avatarDisplay" onclick="ouvrirProfil()">T<span class="edit-badge">📸</span></div>
+    <div class="profile-info">
+      <h3 id="profilNom">Toi 👋</h3>
+      <p id="profilMetier">Chercheur d'emploi</p>
+      <p id="profilVille">📍 RDC</p>
+      <p id="profilEmail" style="font-size:12px;color:#0a66c2"></p>
+      <p id="profilBio" style="margin-top:6px;font-style:italic"></p>
+      <div id="profilSkills" style="margin-top:8px"></div>
+      <p id="profilExp" style="margin-top:8px;font-size:12px;color:#444"></p>
+      <p id="profilDispo" style="margin-top:4px"></p>
+      <button class="profile-btn btn-create" id="btnCreerProfil" onclick="ouvrirProfil()">✨ Créer mon profil + Photo</button>
+      <button class="profile-btn btn-edit" id="btnModifierProfil" onclick="ouvrirProfil()" style="display:none">✏️ Modifier mon profil / Photo</button>
+      <button class="profile-btn btn-share" id="btnPartagerProfil" onclick="partagerProfil()" style="display:none">📤 Partager mon profil</button>
+      <button class="profile-btn btn-candidats" onclick="voirCandidats()">👥 Voir les chercheurs d'emploi</button>
+      <div style="margin-top:12px">
+        <div class="stat"><span>💼 Jobs réels</span><b id="count">0</b></div>
+        <div class="stat"><span>✅ Vérifiés</span><b id="countVerified">0</b></div>
+        <div class="stat"><span>⏳ En attente</span><b id="countPending">0</b></div>
+      </div>
+      <div class="service-box"><b>💬 Service Client KAZI</b><br>📱 WhatsApp : <b>0983946159</b><br>📧 Email : <b>mugishobicerabenedict@gmail.com</b><br><small>Service Client = vérification, PAS pour postuler.</small><br><button onclick="ouvrirService()" style="width:100%;margin-top:8px;padding:9px;border:none;border-radius:20px;background:#25D366;color:white;font-weight:bold;cursor:pointer">Contacter le Service Client</button></div>
+      <div class="trust-box"><b>🛡️ Comment postuler ?</b><br>Sur KAZI, on postule <b>par EMAIL à l'entreprise</b>.<br>• Clique sur "📧 Postuler par Email"<br>• Gmail s'ouvre avec ta lettre déjà écrite<br>• Tu ajoutes ton CV et tu envoies.</div>
+      <button onclick="effacerTousJobs()" style="width:100%;margin-top:10px;padding:9px;border:none;border-radius:20px;background:#ffebee;color:#d32f2f;font-weight:bold;cursor:pointer">🗑️ Effacer tous les jobs</button>
+    </div>
+  </div>
+  <div class="jobs">
+    <div class="tabs">
+      <button id="tabJobs" class="active" onclick="changerOnglet('jobs')">💼 Voir les Jobs</button>
+      <button id="tabCandidats" onclick="changerOnglet('candidats')">👥 Voir les Chercheurs</button>
+    </div>
+    <div id="vueJobs">
+      <div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px;line-height:1.5">
+        📧 <b>Postulation par EMAIL à l'entreprise</b><br>
+        Le candidat contacte DIRECTEMENT l'entreprise par Email.
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <label style="flex:1;background:#0a66c2;color:white;padding:10px;border-radius:20px;text-align:center;font-weight:bold;cursor:pointer">📂 Importer jobs_scrapes.json<input type="file" id="importFile" accept=".json" onchange="importerJobsScrapes(event)" style="display:none"></label>
+          <button onclick="ouvrirService()" style="flex:1;background:#25D366;color:white;border:none;padding:10px;border-radius:20px;font-weight:bold;cursor:pointer">💬 Demander vérification</button>
+        </div>
+      </div>
+      <div class="city-bar">
+        <b>📍 Ville :</b>
+        <button class="active" onclick="setVille('tout',this)">Toute la RDC</button>
+        <button onclick="setVille('Goma',this)">Goma</button>
+        <button onclick="setVille('Kinshasa',this)">Kinshasa</button>
+        <button onclick="setVille('Lubumbashi',this)">Lubumbashi</button>
+        <button onclick="setVille('Bukavu',this)">Bukavu</button>
+        <button onclick="setVille('Kisangani',this)">Kisangani</button>
+      </div>
+      <div class="filters">
+        <button class="active" onclick="filtrer('tout',this)">✨ Tous</button>
+        <button onclick="filtrer('plein',this)">⏰ Temps plein</button>
+        <button onclick="filtrer('partiel',this)">🕐 Temps partiel</button>
+        <button onclick="filtrer('verifie',this)">✅ Vérifiés seulement</button>
+        <button onclick="filtrer('attente',this)">⏳ En attente</button>
+      </div>
+      <div id="liste-jobs"></div>
+    </div>
+    <div id="vueCandidats" style="display:none">
+      <div style="background:white;padding:14px;border-radius:12px;margin-bottom:12px;font-size:13px;line-height:1.5">👥 <b>Chercheurs d'emploi.</b></div>
+      <div id="liste-candidats"></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modalProfil">
+  <div class="modal-box">
+    <span class="close" onclick="fermerProfil()">✖</span>
+    <h3>👤 Créer mon profil + Photo</h3>
+    <div class="photo-preview" id="photoPreview">📸</div>
+    <label>📸 Ta photo de profil</label>
+    <input type="file" id="pf-photo" accept="image/*" onchange="previsualiserPhoto(event)">
+    <label>Nom complet *</label>
+    <input id="pf-nom" placeholder="Ex: Mugisha Bénédict">
+    <label>Ton Email *</label>
+    <input id="pf-email" type="email" placeholder="Ex: tonemail@gmail.com">
+    <label>WhatsApp</label>
+    <input id="pf-whatsapp" placeholder="Ex: 0983946159">
+    <label>Ville</label>
+    <select id="pf-ville"><option>Goma</option><option>Kinshasa</option><option>Lubumbashi</option><option>Bukavu</option><option>Kisangani</option><option>Matadi</option><option>Kolwezi</option><option>Autre RDC</option></select>
+    <label>Métier recherché *</label>
+    <input id="pf-metier" placeholder="Ex: Chauffeur, Comptable...">
+    <label>Compétences</label>
+    <input id="pf-skills" placeholder="Ex: Conduite 4x4, Excel, Anglais">
+    <label>Expérience</label>
+    <select id="pf-exp"><option>Débutant - Je cherche mon 1er job</option><option>1 - 2 ans d'expérience</option><option>3 - 5 ans d'expérience</option><option>+ 5 ans d'expérience</option></select>
+    <label>Disponibilité</label>
+    <select id="pf-dispo"><option>✅ Disponible tout de suite</option><option>📅 Disponible dans 1 semaine</option><option>📅 Disponible dans 1 mois</option></select>
+    <label>Présente-toi en 1 phrase</label>
+    <textarea id="pf-bio" rows="2" placeholder="Ex: Je suis chauffeur sérieux..."></textarea>
+    <button onclick="sauvegarderProfil()">✅ Enregistrer mon profil + Photo</button>
+  </div>
+</div>
+<div class="modal" id="modalService">
+  <div class="modal-box" style="text-align:center">
+    <span class="close" onclick="fermerService()">✖</span>
+    <h3>💬 Service Client KAZI</h3>
+    <div style="background:#f5f5f5;border-radius:12px;padding:14px;text-align:left;font-size:13px;line-height:1.8">📱 <b>WhatsApp :</b> 0983946159<br>📧 <b>Email :</b> mugishobicerabenedict@gmail.com<br>🕐 <b>Horaires :</b> 8h - 18h, Lundi - Samedi<br>📍 <b>Basé à :</b> Goma, RDC</div>
+    <button onclick="contacterWhatsAppService()" style="background:#25D366">💬 Contacter sur WhatsApp</button>
+    <button onclick="contacterEmailService()" style="background:#0a66c2">📧 Envoyer un Email</button>
+  </div>
+</div>
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="fermerModal()">✖</span>
+    <h3>Poster un nouveau job 🚀</h3>
+    <input id="titre" placeholder="Titre : ex: Caissière">
+    <input id="entreprise" placeholder="Entreprise : ex: Supermarché - Kinshasa">
+    <input id="salaire" placeholder="Salaire : ex: 250 000 FC / mois">
+    <input id="emailEntreprise" type="email" placeholder="Email DE L'ENTREPRISE *">
+    <input id="whatsapp" placeholder="WhatsApp du patron (optionnel)">
+    <select id="ville"><option>Goma</option><option>Kinshasa</option><option>Lubumbashi</option><option>Bukavu</option><option>Kisangani</option><option>Matadi</option><option>Kolwezi</option><option>Autre RDC</option></select>
+    <select id="type"><option value="plein">⏰ Temps plein</option><option value="partiel">🕐 Temps partiel</option></select>
+    <input id="lienOffre" placeholder="Lien de l'offre originale">
+    <button onclick="ajouterJob()">Publier le job ✅</button>
+  </div>
+</div>
+<div class="modal" id="modalProposer">
+  <div class="modal-box">
+    <span class="close" onclick="fermerProposer()">✖</span>
+    <h3>👀 Proposer un job vu ailleurs</h3>
+    <input id="p-titre" placeholder="Quel job ?">
+    <input id="p-entreprise" placeholder="Où ?">
+    <input id="p-contact" placeholder="Email de l'entreprise ou lien vu">
+    <input id="p-source" placeholder="Tu l'as vu où ? ex: LinkedIn">
+    <button onclick="proposerJob()" style="background:#ff7a00">Proposer ce job 👀</button>
+  </div>
+</div>
+<script>
+const NUMERO_SERVICE = "243983946159";
+const EMAIL_SERVICE = "mugishobicerabenedict@gmail.com";
+localStorage.removeItem('kazi_jobs_rdc');
+localStorage.removeItem('kazi_jobs_final');
+localStorage.removeItem('kazi_jobs_final2');
+// --- FIX LIEN CASSÉ : répare reliefweb.inthttps:// ---
+function nettoyerLien(lien){
+  if(!lien) return "https://reliefweb.int/jobs";
+  lien = lien.trim();
+  if(lien.includes("reliefweb.inthttps://")){
+    lien = "https://" + lien.split("reliefweb.inthttps://")[1];
+  }
+  if(lien.includes("https://https://")){
+    lien = lien.replace("https://https://", "https://");
+  }
+  if(lien.includes("reliefweb.intreliefweb.int")){
+    lien = lien.replace("reliefweb.intreliefweb.int", "reliefweb.int");
+  }
+  if(!lien.startsWith("http")){
+    lien = "https://reliefweb.int" + (lien.startsWith("/") ? lien : "/" + lien);
+  }
+  return lien;
+}
+let jobs = JSON.parse(localStorage.getItem('kazi_jobs_reels')) || [];
+let filtreActuel='tout'; let villeActuelle='tout';
+let profil = JSON.parse(localStorage.getItem('kazi_profil')) || null;
+let photoTemp = null;
+function sauvegarder(){ localStorage.setItem('kazi_jobs_reels', JSON.stringify(jobs)); }
+function effacerTousJobs(){ if(confirm('Effacer TOUS les jobs ?')){ jobs = []; sauvegarder(); afficher(); alert('Effacés. Re-importe jobs_scrapes.json.'); } }
+function importerJobsScrapes(event){
+  const file = event.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const nouveaux = JSON.parse(e.target.result);
+      let ajoutes = 0;
+      nouveaux.forEach(n=>{
+        const existe = jobs.some(j=> j.titre===n.titre && j.entreprise===n.entreprise);
+        if(!existe){
+          // On nettoie le lien dès l'import
+          n.lien = nettoyerLien(n.lien);
+          jobs.unshift({...n, verifie:false, estScrape:true, source: n.source || 'Scrapé en ligne - En attente'});
+          ajoutes++;
+        }
+      });
+      sauvegarder(); afficher();
+      alert(`✅ ${ajoutes} jobs ajoutés ! Les liens cassés ont été réparés.`);
+      if(ajoutes>0) filtrer('attente', document.querySelectorAll('.filters button')[4]);
+    }catch(err){ alert('Fichier invalide.'); }
+  };
+  reader.readAsText(file);
+}
+function ouvrirService(){ document.getElementById('modalService').style.display='flex'; }
+function fermerService(){ document.getElementById('modalService').style.display='none'; }
+function contacterWhatsAppService(){ const msg = encodeURIComponent("Bonjour Service Client KAZI 👋, je veux faire vérifier un job. Merci !"); window.open("https://wa.me/"+NUMERO_SERVICE+"?text="+msg, "_blank"); }
+function contacterEmailService(){ const sujet = encodeURIComponent("KAZI - Vérification job"); const corps = encodeURIComponent("Bonjour Service Client KAZI,\n\nJe veux faire vérifier un job.\n\nMerci !"); window.location.href = "mailto:"+EMAIL_SERVICE+"?subject="+sujet+"&body="+corps; }
+function previsualiserPhoto(event){
+  const file = event.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){ photoTemp = e.target.result; document.getElementById('photoPreview').innerHTML = `<img src="${photoTemp}">`; };
+  reader.readAsDataURL(file);
+}
+function ouvrirProfil(){
+  photoTemp = profil ? profil.photo : null;
+  if(profil){
+    document.getElementById('pf-nom').value = profil.nom || ''; document.getElementById('pf-email').value = profil.email || ''; document.getElementById('pf-whatsapp').value = profil.whatsapp || ''; document.getElementById('pf-ville').value = profil.ville || 'Goma'; document.getElementById('pf-metier').value = profil.metier || ''; document.getElementById('pf-skills').value = profil.skills || ''; document.getElementById('pf-exp').value = profil.exp || ''; document.getElementById('pf-dispo').value = profil.dispo || ''; document.getElementById('pf-bio').value = profil.bio || '';
+    document.getElementById('photoPreview').innerHTML = profil.photo ? `<img src="${profil.photo}">` : '📸';
+  } else { document.getElementById('photoPreview').innerHTML = '📸'; }
+  document.getElementById('modalProfil').style.display='flex';
+}
+function fermerProfil(){ document.getElementById('modalProfil').style.display='none'; }
+function sauvegarderProfil(){
+  const nom = document.getElementById('pf-nom').value.trim(); const email = document.getElementById('pf-email').value.trim(); const metier = document.getElementById('pf-metier').value.trim();
+  if(!nom || !email || !metier){ alert('Mets ton nom, TON Email et ton métier !'); return; }
+  profil = {nom:nom, email:email, whatsapp:document.getElementById('pf-whatsapp').value.trim(), ville:document.getElementById('pf-ville').value, metier:metier, skills:document.getElementById('pf-skills').value, exp:document.getElementById('pf-exp').value, dispo:document.getElementById('pf-dispo').value, bio:document.getElementById('pf-bio').value, photo: photoTemp || (profil ? profil.photo : null)};
+  localStorage.setItem('kazi_profil', JSON.stringify(profil));
+  fermerProfil(); afficherProfil(); afficherCandidats(); alert('Profil enregistré ! ✅');
+}
+function afficherProfil(){
+  if(!profil){ document.getElementById('btnCreerProfil').style.display='block'; document.getElementById('btnModifierProfil').style.display='none'; document.getElementById('btnPartagerProfil').style.display='none'; return; }
+  document.getElementById('profilNom').innerText = profil.nom + " ✅";
+  document.getElementById('profilMetier').innerText = "💼 " + profil.metier;
+  document.getElementById('profilVille').innerText = "📍 " + profil.ville + ", RDC";
+  document.getElementById('profilEmail').innerText = profil.email ? "📧 " + profil.email : "";
+  document.getElementById('profilBio').innerText = profil.bio ? '"'+profil.bio+'"' : '';
+  document.getElementById('profilExp').innerText = profil.exp ? "📈 " + profil.exp : '';
+  document.getElementById('profilDispo').innerText = profil.dispo || '';
+  if(profil.photo){ document.getElementById('avatarDisplay').innerHTML = `<img src="${profil.photo}"><span class="edit-badge">📸</span>`; } else { document.getElementById('avatarDisplay').innerHTML = profil.nom.charAt(0).toUpperCase() + '<span class="edit-badge">📸</span>'; }
+  let skillsHtml = ""; if(profil.skills){ profil.skills.split(',').forEach(s=>{ if(s.trim()) skillsHtml += `<span class="skill-tag">${s.trim()}</span>`; }); }
+  document.getElementById('profilSkills').innerHTML = skillsHtml;
+  document.getElementById('btnCreerProfil').style.display='none'; document.getElementById('btnModifierProfil').style.display='block'; document.getElementById('btnPartagerProfil').style.display='block';
+}
+function partagerProfil(){
+  if(!profil){ alert('Crée d\'abord ton profil !'); ouvrirProfil(); return; }
+  const texte = `Bonjour, je suis ${profil.nom} - ${profil.metier} à ${profil.ville}, RDC.\n\nExpérience : ${profil.exp}\nDisponibilité : ${profil.dispo}\nCompétences : ${profil.skills}\n\n"${profil.bio}"\n\nMon Email : ${profil.email}\nMon WhatsApp : ${profil.whatsapp}`;
+  const sujet = encodeURIComponent(`Candidature - ${profil.metier} - ${profil.nom} (via KAZI)`);
+  window.location.href = "mailto:?subject="+sujet+"&body="+encodeURIComponent(texte);
+}
+function postulerParEmail(job){
+  if(!profil){ if(confirm("Tu n'as pas encore de profil !\n\nCrée ton profil avec TON Email pour postuler.")){ ouvrirProfil(); return; } }
+  if(!job.emailEntreprise){
+    if(job.lien){
+      if(confirm("Ce job n'a pas d'email direct.\n\nVeux-tu ouvrir l'offre originale pour postuler sur le site officiel ?")){
+        window.open(nettoyerLien(job.lien), "_blank");
+      }
+      return;
+    } else { alert("Pas d'email. Contacte le Service Client."); return; }
+  }
+  if(job.emailEntreprise === EMAIL_SERVICE){ alert("⚠️ Ce job a l'email du Service Client. Demande correction."); return; }
+  const sujet = `Candidature - ${job.titre} - ${profil.nom} (via KAZI RDC)`;
+  const corps = `Bonjour ${job.entreprise},\n\nJe viens de voir votre offre sur KAZI RDC :\n- Poste : ${job.titre}\n- Ville : ${job.ville}\n- Salaire : ${job.salaire}\n\n👤 MON PROFIL :\nNom : ${profil.nom}\nMétier : ${profil.metier}\nVille : ${profil.ville}\nEmail : ${profil.email}\nWhatsApp : ${profil.whatsapp}\nExpérience : ${profil.exp}\nDisponibilité : ${profil.dispo}\nCompétences : ${profil.skills}\n\nPrésentation :\n"${profil.bio}"\n\nJe suis très intéressé(e) et je souhaite postuler. Vous trouverez mon CV en pièce jointe.\n\nMerci beaucoup.\n\nCordialement,\n${profil.nom}\n${profil.email}\n---\nEnvoyé via KAZI RDC`;
+  window.location.href = "mailto:" + job.emailEntreprise + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps);
+  alert("📧 Ton Email est prêt ! Ajoute ton CV en pièce jointe, puis Envoyer. Email vers : " + job.emailEntreprise);
+}
+function changerOnglet(onglet){
+  document.getElementById('tabJobs').classList.toggle('active', onglet==='jobs');
+  document.getElementById('tabCandidats').classList.toggle('active', onglet==='candidats');
+  document.getElementById('vueJobs').style.display = onglet==='jobs' ? 'block' : 'none';
+  document.getElementById('vueCandidats').style.display = onglet==='candidats' ? 'block' : 'none';
+  if(onglet==='candidats') afficherCandidats();
+}
+function voirCandidats(){ changerOnglet('candidats'); window.scrollTo({top:0, behavior:'smooth'}); }
+function afficherCandidats(){
+  const zone = document.getElementById('liste-candidats');
+  let tous = [];
+  if(profil){ tous.unshift({nom:profil.nom + " (TOI)", metier:profil.metier, ville:profil.ville, email:profil.email, whatsapp:profil.whatsapp, photo:profil.photo, skills:profil.skills, exp:profil.exp, dispo:profil.dispo, bio:profil.bio, estMoi:true}); }
+  zone.innerHTML = "";
+  if(tous.length===0){ zone.innerHTML = "<div style='background:white;padding:30px;border-radius:16px;text-align:center'>Aucun chercheur.<br><br>Crée ton profil !</div>"; return; }
+  tous.forEach(c=>{
+    let skillsHtml = ""; if(c.skills){ c.skills.split(',').forEach(s=>{ if(s.trim()) skillsHtml += `<span class="skill-tag">${s.trim()}</span>`; }); }
+    const sujet = encodeURIComponent(`Opportunité - ${c.metier} - KAZI RDC`);
+    const corps = encodeURIComponent(`Bonjour ${c.nom},\n\nJ'ai vu votre profil sur KAZI RDC (${c.metier} à ${c.ville}) et je suis intéressé(e).\n\nOn peut parler ?`);
+    zone.innerHTML += `<div class="candidat-card" style="${c.estMoi?'border:2px solid #0a66c2':''}">
+      <div class="candidat-avatar">${c.photo ? `<img src="${c.photo}">` : c.nom.charAt(0)}</div>
+      <div style="flex:1">
+        <h3>${c.nom} ${c.estMoi?'⭐':''}</h3>
+        <p style="color:#0a66c2;font-weight:700;font-size:13px">💼 ${c.metier} • 📍 ${c.ville}, RDC</p>
+        <p style="font-size:12px;color:#666;margin-top:4px">📧 ${c.email || ''} • 📈 ${c.exp} • ${c.dispo}</p>
+        <p style="font-size:13px;color:#555;margin-top:6px;font-style:italic">"${c.bio}"</p>
+        <div style="margin-top:6px">${skillsHtml}</div>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn-contact" onclick="window.location.href='mailto:${c.email}?subject=${sujet}&body=${corps}'" style="flex:1;padding:10px;border:none;border-radius:20px;font-weight:bold;cursor:pointer">${c.estMoi?'✅ C\'est mon profil':'📧 Contacter par Email'}</button></div>
+      </div>
+    </div>`;
+  });
+}
+function afficher(){
+  const mot=document.getElementById('recherche').value.toLowerCase();
+  const zone=document.getElementById('liste-jobs'); zone.innerHTML="";
+  let liste=jobs.filter(j=> (filtreActuel==='tout'||(filtreActuel==='verifie'?j.verifie:filtreActuel==='attente'?!j.verifie:j.type===filtreActuel)) && (villeActuelle==='tout'||j.ville===villeActuelle) && (j.titre.toLowerCase().includes(mot)||j.entreprise.toLowerCase().includes(mot)||j.ville.toLowerCase().includes(mot)));
+  document.getElementById('count').innerText=liste.length;
+  document.getElementById('countVerified').innerText=jobs.filter(j=>j.verifie).length;
+  document.getElementById('countPending').innerText=jobs.filter(j=>!j.verifie).length;
+  if(liste.length===0) zone.innerHTML=`<div style='background:white;padding:30px;border-radius:16px;text-align:center'><h3>📭 Aucun job pour l'instant</h3><p style='color:#666;font-size:13px;margin:10px 0;line-height:1.5'>KAZI est vide.<br>🤖 Lance le scraper.</p><button onclick="document.getElementById('importFile').click()" style='padding:10px 20px;border:none;border-radius:20px;background:#0a66c2;color:white;font-weight:bold;cursor:pointer'>📂 Importer jobs_scrapes.json</button></div>`;
+  liste.forEach((j, idx)=>{
+    const estScrape = j.estScrape || (j.source && j.source.includes('Scrapé'));
+    const lienPropre = nettoyerLien(j.lien);
+    const msgService = encodeURIComponent("Bonjour Service Client KAZI, je veux faire vérifier ce job : " + j.titre + " - " + j.entreprise + ". Quel est l'email ? Merci !");
+    const lienService = "https://wa.me/"+NUMERO_SERVICE+"?text="+msgService;
+    zone.innerHTML+=`<div class="job-card ${j.verifie?'verified':'pending'}">
+      <div class="job-img" style="background-image:url('${j.img}')"><span>${j.type==='plein'?'⏰ TEMPS PLEIN':'🕐 TEMPS PARTIEL'}</span><span class="city-tag">📍 ${j.ville}</span></div>
+      <div class="job-body">
+        <h3>${j.titre}</h3>
+        <p class="company">${j.entreprise} • 📍 ${j.ville}, RDC</p>
+        ${j.verifie?'<div><span class="verified-badge">✅ VÉRIFIÉ - Job réel, approuvé par KAZI</span></div>':'<div><span class="pending-badge">⏳ EN ATTENTE - Email à vérifier</span></div>'}
+        ${estScrape?'<div><span class="scraped-badge">🤖 JOB SCRAPÉ - Vient du site officiel</span></div>':''}
+        <p class="salaire">💰 ${j.salaire}</p>
+        <p class="desc">${j.desc||''}</p>
+        <p class="source">📍 Source : ${j.source||''}</p>
+        ${j.emailEntreprise ? `<p style='font-size:13px;margin-top:6px'>📧 <b>Email entreprise :</b> ${j.emailEntreprise}</p>` : `<p style='font-size:12px;color:#e65100;margin-top:6px'>⚠️ Email pas encore vérifié.</p>`}
+        ${j.lien ? `<p style='font-size:12px;margin-top:6px'><a href='${lienPropre}' target='_blank' style='color:#0a66c2;font-weight:bold'>🔗 Voir l'offre originale</a></p>` : ''}
+        ${!j.verifie?`<div class="waiting-box">⚠️ <b>Job en attente.</b><br><button onclick="window.open('${lienService}','_blank')" style="background:#25D366;color:white;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;cursor:pointer">💬 Demander l'Email au Service Client</button></div>`:''}
+        <div class="actions">
+          <button class="btn-postuler-email" onclick="postulerParEmail(jobs[${idx}])">📧 Postuler par Email à l'entreprise</button>
+          ${j.lien ? `<button class="btn-voir-offre" onclick="window.open('${lienPropre}','_blank')">🔗 Voir offre originale</button>` : ''}
+          ${!j.verifie?`<button class="btn-approve" onclick="approuver('${j.titre}')">✅ Approuver (Admin)</button><button class="btn-reject" onclick="supprimer('${j.titre}')">❌ Refuser</button>`:`<button class="btn-report" onclick="signaler('${j.titre}')">🚩 Signaler</button>`}
+        </div>
+      </div></div>`;
+  });
+}
+function filtrer(t,b){ filtreActuel=t; document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); afficher(); }
+function setVille(v,b){ villeActuelle=v; document.querySelectorAll('.city-bar button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); afficher(); }
+function ouvrirModal(){ document.getElementById('modal').style.display='flex'; }
+function fermerModal(){ document.getElementById('modal').style.display='none'; }
+function ouvrirProposer(){ document.getElementById('modalProposer').style.display='flex'; }
+function fermerProposer(){ document.getElementById('modalProposer').style.display='none'; }
+function ajouterJob(){
+  const t=document.getElementById('titre').value; const e=document.getElementById('entreprise').value; const s=document.getElementById('salaire').value; const em=document.getElementById('emailEntreprise').value.trim(); const w=document.getElementById('whatsapp').value; const v=document.getElementById('ville').value; const ty=document.getElementById('type').value; const lien=document.getElementById('lienOffre').value;
+  if(!t||!e){ alert('Mets au moins le titre et l\'entreprise !'); return; }
+  if(!em){ alert('Mets le VRAI Email DE L\'ENTREPRISE !'); return; }
+  if(em.toLowerCase() === EMAIL_SERVICE){ alert('⚠️ Tu as mis l\'Email du Service Client ! Mets l\'Email DE L\'ENTREPRISE.'); return; }
+  jobs.unshift({titre:t, entreprise:e, type:ty, salaire:s||'À discuter', ville:v, emailEntreprise:em, whatsapp:w.replace(/[^0-9]/g,'')||null, verifie:false, estScrape:false, lien: lien ? nettoyerLien(lien) : null, source:'Posté manuellement - En attente', img:'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80', desc:'Nouveau job local. En attente de vérification.'});
+  sauvegarder(); document.getElementById('titre').value=''; document.getElementById('entreprise').value=''; document.getElementById('salaire').value=''; document.getElementById('emailEntreprise').value=''; document.getElementById('whatsapp').value=''; document.getElementById('lienOffre').value=''; fermerModal(); afficher();
+  if(confirm('Job publié en ⏳ EN ATTENTE !')){ ouvrirService(); }
+}
+function proposerJob(){
+  const t=document.getElementById('p-titre').value; const e=document.getElementById('p-entreprise').value; const c=document.getElementById('p-contact').value; const src=document.getElementById('p-source').value;
+  if(!t||!e){ alert('Mets au moins le job et l\'entreprise !'); return; }
+  const estEmail = c.includes('@');
+  jobs.unshift({titre:t, entreprise:e, type:'plein', salaire:'À confirmer', ville:'Goma', emailEntreprise: estEmail ? c : null, lien: estEmail ? null : nettoyerLien(c), verifie:false, estScrape:false, source:'Proposé - Vu sur '+(src||'ailleurs')+' - En attente', img:'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80', desc:'Job proposé. En attente.'});
+  sauvegarder(); document.getElementById('p-titre').value=''; document.getElementById('p-entreprise').value=''; document.getElementById('p-contact').value=''; document.getElementById('p-source').value=''; fermerProposer(); afficher(); alert('Merci ! Job en attente.');
+}
+function approuver(titre){
+  const code = prompt("Code Admin pour approuver ce job :");
+  if(code !== "KAZI2026"){ alert("Code faux !"); return; }
+  const job = jobs.find(j=> j.titre===titre);
+  if(job && !job.emailEntreprise){
+    const em = prompt("Ce job n'a pas d'Email.\n\nQuel est le VRAI Email de l'entreprise ?");
+    if(!em || !em.includes('@')){ alert("Il faut un vrai Email."); return; }
+    job.emailEntreprise = em;
+  }
+  jobs = jobs.map(j=> j.titre===titre ? {...j, verifie:true, source:"✅ Approuvé par Service Client KAZI - Email vérifié"} : j);
+  sauvegarder(); afficher(); alert("Job approuvé ! ✅");
+}
+function signaler(titre){ alert('Merci ! Job "'+titre+'" signalé.'); }
+function supprimer(titre){ if(confirm('Supprimer / Refuser ce job ?')){ jobs=jobs.filter(j=>j.titre!==titre); sauvegarder(); afficher(); } }
+afficherProfil();
+afficher();
+afficherCandidats();
+</script>
+</body>
+</html>
