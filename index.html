@@ -1,57 +1,23 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KAZI RDC</title>
-<style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8}
-header{background:white;padding:15px;text-align:center}
-.logo{font-size:42px;font-weight:900}
-.logo .bleu{color:#0A4DB3}
-.logo .orange{color:#FF7A00}
-.search{padding:20px;text-align:center}
-.search input{width:85%;max-width:500px;padding:13px;border-radius:25px;border:1px solid #ccc;font-size:16px}
-.jobs{padding:10px;max-width:800px;margin:auto}
-.job{background:white;padding:15px;margin:10px 0;border-radius:12px}
-.job h3{margin:0;color:#0A4DB3}
-.job button{background:#FF7A00;color:white;border:none;padding:10px 20px;border-radius:20px;font-weight:bold}
-footer{text-align:center;padding:20px;color:#888}
-</style>
-</head>
-<body>
-
-<header>
-<div class="logo"><span class="bleu">KA</span><span class="orange">ZI</span> RDC</div>
-<p>Trouvez votre emploi en RDC</p>
-</header>
-
-<div class="search">
-<input type="text" id="recherche" placeholder="Rechercher : chauffeur, vendeuse, Goma..." onkeyup="filtrer()">
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAZI RDC - Trouve un travail à Goma</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<style>body{font-family:Arial;background:#F2F2F2;margin:0;padding:0} .head{background:linear-gradient(90deg,#0A4DB3,#FF7A00);color:white;padding:18px;text-align:center} .head h1{margin:0;font-size:30px} .pub{background:#111;color:white;padding:12px;text-align:center;font-weight:bold} .wrap{max-width:600px;margin:auto;padding:12px} .card{background:white;border-radius:14px;padding:15px;margin-top:12px;box-shadow:0 2px 8px #0001} .btn{background:#25D366;color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:bold} .tag{background:#E8F0FF;color:#0A4DB3;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold} input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:5px 0}</style>
+</head><body>
+<div class="head"><h1>KA<span style="color:#FFD700">ZI</span> RDC</h1><p>Trouve un travail à Goma, Bukavu, Kinshasa</p></div>
+<div class="pub" id="pub">🔥 PUBLICITÉ : Ton entreprise ici - Contacte Admin</div>
+<div class="wrap">
+<input id="search" placeholder="🔍 Cherche : chauffeur, vendeuse..." oninput="filtrer()">
+<div id="jobs"><p style="text-align:center">Chargement des jobs...</p></div>
+<div class="card" style="text-align:center"><h3>Tu cherches du travail ?</h3><p>Inscris-toi gratuitement</p><a href="https://wa.me/243970000000?text=Bonjour KAZI, je veux m'inscrire"><button class="btn">S'INSCRIRE SUR WHATSAPP</button></a></div>
 </div>
-
-<div class="jobs" id="liste">
-<div class="job"><h3>Chauffeur - Goma</h3><p>Goma | 250$ / mois</p><button>Postuler</button></div>
-<div class="job"><h3>Vendeuse - Goma</h3><p>Birere, Goma | 150$ / mois</p><button>Postuler</button></div>
-<div class="job"><h3>Comptable - Bukavu</h3><p>Bukavu | 400$ / mois</p><button>Postuler</button></div>
-</div>
-
-<footer>KAZI RDC © 2026</footer>
-
 <script>
-function filtrer(){
-  let mot = document.getElementById('recherche').value.toLowerCase();
-  let jobs = document.querySelectorAll('.job');
-  jobs.forEach(j=>{
-    if(j.innerText.toLowerCase().includes(mot)) j.style.display='block';
-    else j.style.display='none';<!-- JOBS -->
-<div style="background:white;padding:15px;border-radius:12px;margin-top:10px">
-<b>Chauffeur - Vodacom Goma</b><br>
-Vodacom • Goma • 250$ / mois<br>
-<button style="background:#25D366;color:white;border:none;padding:8px 15px;border-radius:20px;margin-top:8px">Postuler WhatsApp</button>
-</div>
-  });
-}
-</script>
-</body>
-</html>
+const firebaseConfig={apiKey:"AIzaSyBhcrBIDUDuPOurbU2MuNoyBwWBWglYKSA",authDomain:"kazi-rdc.firebaseapp.com",databaseURL:"https://kazi-rdc-default-rtdb.firebaseio.com",projectId:"kazi-rdc",storageBucket:"kazi-rdc.firebasestorage.app",messagingSenderId:"89895438550",appId:"1:89895438550:web:ba25298fa8e365b2d26177"};
+firebase.initializeApp(firebaseConfig); const db=firebase.database();
+let tous=[];
+function afficher(list){ document.getElementById('jobs').innerHTML = list.length==0 ? '<p style="text-align:center">Pas encore de jobs. Reviens bientôt !</p>' : list.map(j=>`<div class="card"><b style="font-size:17px">${j.titre}</b><br><span style="color:#555">${j.entreprise} • ${j.ville} • ${j.salaire}</span><br><span class="tag">${j.type}</span><p>${j.desc||''}</p><a href="https://wa.me/243970000000?text=Bonjour, je postule pour ${encodeURIComponent(j.titre)}"><button class="btn">Postuler WhatsApp</button></a></div>`).join(''); }
+function filtrer(){ let q=document.getElementById('search').value.toLowerCase(); afficher(tous.filter(j=>(j.titre+' '+j.entreprise+' '+j.ville).toLowerCase().includes(q))); }
+db.ref('jobs').on('value', s=>{ let v=s.val(); tous=v?Object.values(v).reverse():[]; afficher(tous); });
+db.ref('pub').on('value', s=>{ if(s.val()) document.getElementById('pub').innerText=s.val(); });
+</script></body></html>
