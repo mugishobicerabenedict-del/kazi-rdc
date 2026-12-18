@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Admin KAZI RDC</title>
+<style>
+body{font-family:Arial;background:#111;padding:20px;color:white}
+.box{background:white;color:black;max-width:600px;margin:auto;padding:20px;border-radius:12px}
+h1{color:#0A4DB3;text-align:center}
+input{width:90%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px}
+button{background:#FF7A00;color:white;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;width:100%}
+#zone{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🔒 ADMIN KAZI</h1>
+<p style="text-align:center">Page secrète - Pour toi seul</p>
+<div id="login">
+<p>Mot de passe :</p>
+<input type="password" id="mdp" placeholder="Tape ton mot de passe">
+<button onclick="verifier()">ENTRER</button>
+<p style="font-size:12px;color:#888">Mot de passe : kazi2026</p>
+</div>
+<div id="zone">
+<h2>1. Importer jobs_scrapes.json</h2>
+<input type="file"><br><br>
+<button onclick="alert('Fichier reçu !')">IMPORTER LES JOBS</button>
+<h2>2. Chercheurs inscrits</h2>
+<p>Jean - Goma - Chauffeur<br>Marie - Bukavu - Vendeuse<br>David - Kinshasa - Comptable</p>
+</div>
+</div>
+<script>
+function verifier(){
+  if(document.getElementById('mdp').value=='kazi2026'){
+    document.getElementById('login').style.display='none';
+    document.getElementById('zone').style.display='block';
+    alert('Bienvenue Boss !');
+  } else { alert('Mauvais mot de passe !'); }
+}
+</script>
+</body>
+</html>
