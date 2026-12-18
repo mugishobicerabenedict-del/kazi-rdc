@@ -2,42 +2,96 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>Admin KAZI RDC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - KAZI RDC</title>
 <style>
-body{font-family:Arial;background:#111;padding:20px;color:white}
-.box{background:white;color:black;max-width:600px;margin:auto;padding:20px;border-radius:12px}
-h1{color:#0A4DB3;text-align:center}
-input{width:90%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px}
-button{background:#FF7A00;color:white;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;width:100%}
-#zone{display:none}
+*{box-sizing:border-box} body{font-family:Arial;background:#0F172A;color:white;margin:0;padding:15px}
+.top{background:linear-gradient(90deg,#0A4DB3,#FF7A00);padding:15px;border-radius:12px;text-align:center}
+.top h1{margin:0;font-size:22px} .top p{margin:5px 0 0;font-size:12px;opacity:.9}
+.card{background:white;color:#111;border-radius:14px;padding:16px;margin-top:15px}
+h2{font-size:16px;margin:0 0 10px;color:#0A4DB3}
+label{font-size:12px;font-weight:bold;color:#555}
+input,select,textarea{width:100%;padding:11px;margin:5px 0 12px;border:1px solid #ddd;border-radius:10px;font-size:14px}
+textarea{height:70px}
+.btn{background:#FF7A00;color:white;border:none;padding:13px;border-radius:25px;width:100%;font-weight:bold;font-size:15px}
+.btn2{background:#0A4DB3;color:white;border:none;padding:10px 15px;border-radius:20px;font-weight:bold;margin-top:5px}
+.pub{background:#FFF3E0;border:2px dashed #FF7A00;border-radius:12px;padding:12px;text-align:center;margin-top:15px;color:#111}
+.job{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px}
+.job b{color:#0A4DB3} .tag{background:#E8F0FF;color:#0A4DB3;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+#zone{display:none} #preview{display:none}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>🔒 ADMIN KAZI</h1>
-<p style="text-align:center">Page secrète - Pour toi seul</p>
-<div id="login">
-<p>Mot de passe :</p>
-<input type="password" id="mdp" placeholder="Tape ton mot de passe">
-<button onclick="verifier()">ENTRER</button>
-<p style="font-size:12px;color:#888">Mot de passe : kazi2026</p>
+
+<div id="login" class="card" style="max-width:400px;margin:40px auto;text-align:center">
+<h1 style="font-size:28px">🔒 <span style="color:#0A4DB3">KA</span><span style="color:#FF7A00">ZI</span> ADMIN</h1>
+<p>Page du Patron - KAZI RDC</p>
+<input type="password" id="mdp" placeholder="Mot de passe">
+<button class="btn" onclick="verifier()">ENTRER DANS LE PANNEAU</button>
+<p style="font-size:11px;color:#999">Mot de passe : kazi2026</p>
 </div>
-<div id="zone">
-<h2>1. Importer jobs_scrapes.json</h2>
-<input type="file"><br><br>
-<button onclick="alert('Fichier reçu !')">IMPORTER LES JOBS</button>
-<h2>2. Chercheurs inscrits</h2>
-<p>Jean - Goma - Chauffeur<br>Marie - Bukavu - Vendeuse<br>David - Kinshasa - Comptable</p>
+
+<div id="zone" style="max-width:600px;margin:auto">
+<div class="top"><h1>👑 TABLEAU DE BORD PATRON</h1><p>Bienvenue Benedict • Goma, RDC</p></div>
+
+<div class="card">
+<h2>📢 1. PUBLICITÉ EN HAUT DE L'APP</h2>
+<label>Texte de la publicité</label>
+<input id="pubText" value="🔥 Vodacom - 1GB à 1000 FC seulement ! Cliquez ici">
+<label>Lien de la publicité (WhatsApp / Site)</label>
+<input id="pubLink" value="https://wa.me/243970000000">
+<button class="btn2" onclick="sauverPub()">✅ ACTIVER LA PUB</button>
+<div id="pubApercu" class="pub">Aperçu pub : 🔥 Vodacom - 1GB à 1000 FC seulement !</div>
+</div>
+
+<div class="card">
+<h2>💼 2. POSTER UN NOUVEAU JOB</h2>
+<label>Nom du poste</label>
+<input id="titre" placeholder="Ex: Chauffeur - Vodacom Goma">
+<label>Entreprise</label>
+<input id="entreprise" placeholder="Ex: Vodacom">
+<label>Ville</label>
+<select id="ville"><option>Goma</option><option>Bukavu</option><option>Kinshasa</option><option>Lubumbashi</option><option>Kisangani</option><option>Beni</option></select>
+<label>Salaire</label>
+<input id="salaire" placeholder="Ex: 250$ / mois">
+<label>Type</label>
+<select id="type"><option>Plein temps</option><option>Temps partiel</option><option>Stage</option><option>Journalier</option></select>
+<label>Description</label>
+<textarea id="desc" placeholder="Ex: Cherche chauffeur avec permis B, 2 ans expérience... Contact WhatsApp..."></textarea>
+<button class="btn" onclick="posterJob()">🚀 POSTER LE JOB</button>
+</div>
+
+<div class="card">
+<h2>📋 3. JOBS POSTÉS AUJOURD'HUI</h2>
+<div id="liste"></div>
+<button class="btn2" onclick="copierJobs()">📋 COPIER TOUS LES JOBS POUR L'APP</button>
+<p style="font-size:11px;color:#666">Après copier, tu colles dans index.html pour que tout le monde voit.</p>
+</div>
+
+<div class="card">
+<h2>👥 4. CHERCHEURS INSCRITS</h2>
+<p>✅ Jean - Goma - Chauffeur - 0970000001<br>✅ Marie - Bukavu - Vendeuse - 0970000002<br>✅ David - Kinshasa - Comptable - 0970000003</p>
+<button class="btn2" onclick="alert('WhatsApp ouvert !')">💬 CONTACTER SUR WHATSAPP</button>
+</div>
+
+<div class="card" style="text-align:center">
+<button class="btn" style="background:#111" onclick="location.href='index.html'">👀 VOIR MON APPLICATION</button>
 </div>
 </div>
+
 <script>
-function verifier(){
-  if(document.getElementById('mdp').value=='kazi2026'){
-    document.getElementById('login').style.display='none';
-    document.getElementById('zone').style.display='block';
-    alert('Bienvenue Boss !');
-  } else { alert('Mauvais mot de passe !'); }
+let jobs=[];
+function verifier(){ if(document.getElementById('mdp').value.trim()=='kazi2026'){ document.getElementById('login').style.display='none'; document.getElementById('zone').style.display='block'; } else { alert('Mauvais mot de passe ! Vérifie minuscules, sans espace'); } }
+function sauverPub(){ document.getElementById('pubApercu').innerText='Aperçu pub : '+document.getElementById('pubText').value; alert('Pub activée ! ✅'); }
+function posterJob(){
+ let t=document.getElementById('titre').value, e=document.getElementById('entreprise').value, v=document.getElementById('ville').value, s=document.getElementById('salaire').value, ty=document.getElementById('type').value, d=document.getElementById('desc').value;
+ if(!t||!e){ alert('Mets au moins le titre et l’entreprise !'); return; }
+ jobs.push({t,e,v,s,ty,d});
+ document.getElementById('liste').innerHTML += `<div class="job"><b>${t}</b><br>${e} • ${v} • ${s}<br><span class="tag">${ty}</span><p style="font-size:13px">${d}</p></div>`;
+ alert('Job posté ! ✅'); 
+ document.getElementById('titre').value=''; document.getElementById('entreprise').value=''; document.getElementById('desc').value='';
 }
+function copierJobs(){ if(jobs.length==0){ alert('Poste d’abord un job !'); return; } let txt=JSON.stringify(jobs); navigator.clipboard.writeText(txt); alert('Copié ! Colle-le dans index.html ✅'); }
 </script>
 </body>
 </html>
